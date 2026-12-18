@@ -11,6 +11,7 @@ export type TaskTypes = {
     text: string
     completed: boolean
     tag?: TaskTag | null
+    deadline?: string
 }
 
 export type TaskTag = {
@@ -24,4 +25,5 @@ export type PayloadActionType = {
     completed: boolean
     dayId: number
     tag?: TaskTag | null
+    deadline?: string
 }

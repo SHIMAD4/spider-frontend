@@ -28,6 +28,7 @@ const taskSlice = createSlice({
                 id: action.payload.id,
                 text: action.payload.text,
                 completed: action.payload.completed,
+                deadline: action.payload.deadline,
             })
         },
         toggleTask: (
@@ -82,8 +83,29 @@ const taskSlice = createSlice({
 
             task.tag = action.payload.tag
         },
+        editDeadline: (
+            state,
+            action: PayloadAction<{
+                taskId: PayloadActionType['id']
+                dayId: PayloadActionType['dayId']
+                deadline: PayloadActionType['deadline']
+            }>,
+        ) => {
+            const day = state.find((day) => day.id === action.payload.dayId)
+
+            if (!day) return
+
+            const task = day.tasks.find(
+                (task) => task.id === action.payload.taskId,
+            )
+
+            if (!task) return
+
+            task.deadline = action.payload.deadline
+        },
     },
 })
 
-export const { addTask, toggleTask, deleteTask, setTag } = taskSlice.actions
+export const { addTask, toggleTask, deleteTask, setTag, editDeadline } =
+    taskSlice.actions
 export const taskReducer = taskSlice.reducer
