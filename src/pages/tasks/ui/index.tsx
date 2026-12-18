@@ -1,4 +1,11 @@
-import { ReactFlow, addEdge, Background, Controls } from '@xyflow/react'
+import {
+    ReactFlow,
+    addEdge,
+    Background,
+    Controls,
+    MiniMap,
+} from '@xyflow/react'
+import type { Connection } from '@xyflow/system'
 import { useState, useCallback } from 'react'
 
 import styles from './index.module.scss'
@@ -15,17 +22,32 @@ export const TasksPage = () => {
     const [edges, setEdges] = useState(initialEdges)
 
     const onNodesChange = useCallback(
-        (changes) =>
-            setNodes((nodesSnapshot) => changes.applyTo(nodesSnapshot)),
+        (changes: {
+            applyTo: (
+                arg0: {
+                    id: string
+                    position: { x: number; y: number }
+                    data: { label: string }
+                }[],
+            ) => {
+                id: string
+                position: { x: number; y: number }
+                data: { label: string }
+            }[]
+        }) => setNodes((nodesSnapshot) => changes.applyTo(nodesSnapshot)),
         [],
     )
     const onEdgesChange = useCallback(
-        (changes) =>
-            setEdges((edgesSnapshot) => changes.applyTo(edgesSnapshot)),
+        (changes: {
+            applyTo: (
+                arg0: { id: string; source: string; target: string }[],
+            ) => { id: string; source: string; target: string }[]
+        }) => setEdges((edgesSnapshot) => changes.applyTo(edgesSnapshot)),
         [],
     )
     const onConnect = useCallback(
-        (params) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
+        (params: Connection) =>
+            setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
         [],
     )
 
@@ -42,6 +64,7 @@ export const TasksPage = () => {
             >
                 <Background />
                 <Controls className={styles.controls} />
+                <MiniMap />
             </ReactFlow>
         </div>
     )
